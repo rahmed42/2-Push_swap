@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/24 21:42:50 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/24 21:44:48 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	main(int argc, char **argv)
 		else
 			ft_putstr_fd("Error\n", 1);
 	}
-
 	free(stack);
 	return (0);
 }
@@ -38,13 +37,8 @@ void	ft_get_stack(char **argv, t_list *list)
 
 	i = 1;
 	while (argv[i])
-	{
-		ft_lstadd_back(&list, ft_lstnew(argv[i]));
-		//! en str OK reste a passer en int*
-		//ft_putnbr_fd(list->content, 1);
-		//ft_putchar_fd('\n', 1);
-		i++;
-	}
+		ft_lstadd_back(&list, ft_lstnew(argv[i++]));
+		//! en str OK reste a passer en int*	}
 	ft_print_list(list);
 }
 

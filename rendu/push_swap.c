@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/25 18:45:59 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/25 19:40:12 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(int argc, char **argv)
 	if (argc > 1)
 	{
 		if (ft_check_numb(argv, stack) && ft_check_duplicate(argv, stack))
-			ft_get_stack(argv, stack->a);
+			ft_get_stack_a(argv, stack->a);
 		else
 			ft_putstr_fd("Error\n", 1);
 	}
@@ -31,25 +31,18 @@ int	main(int argc, char **argv)
 	return (0);
 }
 
-void	ft_get_stack(char **argv, t_list *list)
+void	ft_get_stack_a(char **argv, t_list *list)
 {
 	int	i;
 
 	i = 1;
 	while (argv[i])
 		ft_lstadd_back(&list, ft_lstnew(argv[i++]));
-	ft_print_list(list);
+	ft_lstprint(list);
+	//ft_sort_stack(list);
 }
 
-void	ft_print_list(t_list *list)
-{
-	while (list)
-	{
-		ft_putstr_fd(list->content, 1);
-		ft_putchar_fd('\n', 1);
-		list = list->next;
-	}
-}
+
 
 int	ft_check_numb(char **argv, t_stack *stack)
 {
@@ -95,3 +88,4 @@ int	ft_check_duplicate(char **argv, t_stack *stack)
 	}
 	return (1);
 }
+

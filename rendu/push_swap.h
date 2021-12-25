@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/25 19:40:19 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/25 20:59:48 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@ typedef struct s_stack
 	int				len_b;
 	t_list			*a;
 	t_list			*b;
+	t_list			*tmp;
 	//int				*nbr;
 }	t_stack;
 
-void	ft_get_stack_a(char **argv, t_list *list);
-void	ft_print_list(t_list *list);
+void	ft_get_stack_a(char **argv, t_stack *stack);
 int		ft_check_numb(char **argv, t_stack *stack);
 int		ft_check_duplicate(char **argv, t_stack *stack);
 //void	ft_sort_stack(list);

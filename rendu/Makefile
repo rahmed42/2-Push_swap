@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/24 21:43:52 by rahmed           ###   ########.fr        #
+#    Updated: 2021/12/25 18:46:23 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -99,14 +99,15 @@ test		:
 				@echo "${TXT_BLUE}"
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
 				./${TARGET_SRV} ${ARG} | cat -e
+#				./${TARGET_SRV} ${ARG}
 				@echo "${FANCY_RESET}"
 
 exec		:	${NAME}
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
-#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+#				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				@echo "${FANCY_RESET}"
 
 norm		:

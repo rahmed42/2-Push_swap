@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/24 21:44:48 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/25 18:45:59 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	main(int argc, char **argv)
 {
 	t_stack	*stack;
 
-	stack = (t_stack *)malloc(sizeof(t_stack));
+	stack = (t_stack *)ft_calloc(1, sizeof(t_stack));
 	if (stack == NULL)
 		return (0);
 	stack->len_a = argc - 1;
@@ -38,7 +38,6 @@ void	ft_get_stack(char **argv, t_list *list)
 	i = 1;
 	while (argv[i])
 		ft_lstadd_back(&list, ft_lstnew(argv[i++]));
-		//! en str OK reste a passer en int*	}
 	ft_print_list(list);
 }
 
@@ -46,8 +45,6 @@ void	ft_print_list(t_list *list)
 {
 	while (list)
 	{
-		//!TODO : Print OK en str reste a passer en INT pour le tri
-		//ft_putnbr_fd(list->content, 1);
 		ft_putstr_fd(list->content, 1);
 		ft_putchar_fd('\n', 1);
 		list = list->next;

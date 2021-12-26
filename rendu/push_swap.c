@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 20:19:24 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/26 21:10:17 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	{
 		if (ft_check_numb(argv, stack) && ft_check_duplicate(argv, stack))
 		{
-			ft_get_stack_a(argv, stack);//TODO LSTCLEAR before free
+			ft_get_stack_a(argv, stack); //TODO LSTCLEAR before free
 			while (ft_stack_a_sorted(stack) == 0)
 				ft_sort_stack(stack);
 		}

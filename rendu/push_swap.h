@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 14:47:47 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/26 19:44:04 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@ typedef struct s_stack
 	//int				*nbr;
 }	t_stack;
 
+
+void	ft_testmoves_stack(t_stack *stack);//!TEST
+
 void	ft_get_stack_a(char **argv, t_stack *stack);
 void	ft_sort_stack(t_stack *stack);
 void	ft_swap_sa(t_stack *stack);
@@ -35,6 +38,9 @@ void	ft_push_pb(t_stack *stack);
 void	ft_rotate_ra(t_stack *stack);
 void	ft_rotate_rb(t_stack *stack);
 void	ft_rotate_rr(t_stack *stack);
+void	ft_reverse_rotate_rra(t_stack *stack);
+void	ft_reverse_rotate_rrb(t_stack *stack);
+void	ft_reverse_rotate_rrr(t_stack *stack);
 
 int		ft_stack_a_sorted(t_stack *stack);
 int		ft_check_numb(char **argv, t_stack *stack);

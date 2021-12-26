@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/26 14:33:02 by rahmed           ###   ########.fr        #
+#    Updated: 2021/12/26 19:44:54 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,9 +22,9 @@ SRCS		= 	push_swap.c \
 MSRC		= 	push_swap.c
 
 CHECKER 	=	../test/checker_Mac
-#ARG			=	12 1 -78   3 6 5 -2147483648 2147483647 0 10000 1000 92
+ARG			=	12 1 -78   3 6 5 -2147483648 2147483647 0 10000 1000 92
 #ARG			=	-10 0 1 2 3 4 5 6 7 8 9 10 11 12 100
-ARG			=	2 1 3 6 5 8
+#ARG			=	2 1 3 6 5 8
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -103,8 +103,8 @@ test		:
 				@echo "${TXT_BLUE}"
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
 #				./${TARGET_SRV} ${ARG} | cat -e
-				${MACOS12} ./${TARGET_SRV} ${ARG} | cat -e
-#				./${TARGET_SRV} ${ARG}
+#				${MACOS12} ./${TARGET_SRV} ${ARG} | cat -e
+				./${TARGET_SRV} ${ARG}
 				@echo "${FANCY_RESET}"
 
 macos12		: ${MACOS12}
@@ -115,7 +115,6 @@ exec		:	${NAME}
 				@echo "${TXT_GREEN}"
 #				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				@echo "${FANCY_RESET}"
 
 norm		:

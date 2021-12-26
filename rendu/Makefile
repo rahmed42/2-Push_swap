@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/26 19:44:54 by rahmed           ###   ########.fr        #
+#    Updated: 2021/12/26 20:07:56 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,15 +16,19 @@ LIBFT_DIR	=	libft
 LIBFT_LIB	=	libft.a
 
 SRCS		= 	push_swap.c \
-				checkers.c
+				checkers.c \
+				moves_push_swap.c \
+				moves_reverse_rotate.c \
+				moves_rotate.c
 #SRCSB		=
 
 MSRC		= 	push_swap.c
 
 CHECKER 	=	../test/checker_Mac
-ARG			=	12 1 -78   3 6 5 -2147483648 2147483647 0 10000 1000 92
+#ARG			=	12 1 -78   3 6 5 -2147483648 2147483647 0 10000 1000 92
 #ARG			=	-10 0 1 2 3 4 5 6 7 8 9 10 11 12 100
-#ARG			=	2 1 3 6 5 8
+ARG			=	2 1 3 6 5 8
+#ARG 			=
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -102,9 +106,9 @@ test		:
 #				./${TARGET_SRV}
 				@echo "${TXT_BLUE}"
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
-#				./${TARGET_SRV} ${ARG} | cat -e
+				./${TARGET_SRV} ${ARG} | cat -e
 #				${MACOS12} ./${TARGET_SRV} ${ARG} | cat -e
-				./${TARGET_SRV} ${ARG}
+#				./${TARGET_SRV} ${ARG}
 				@echo "${FANCY_RESET}"
 
 macos12		: ${MACOS12}

@@ -6,11 +6,20 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 11:36:36 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 11:37:21 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/26 20:19:01 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	ft_get_stack_a(char **argv, t_stack *stack)
+{
+	int	i;
+
+	i = 1;
+	while (argv[i])
+		ft_lstadd_back(&stack->a, ft_lstnew(argv[i++]));
+}
 
 int	ft_stack_a_sorted(t_stack *stack)
 {

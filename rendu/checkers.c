@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 11:36:36 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 20:19:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/27 16:54:10 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,28 @@ int	ft_stack_a_sorted(t_stack *stack)
 {
 	t_list	*tmp;
 
+	if ((stack->a == NULL) || (stack->len_a == 0))
+		return (1);
 	tmp = stack->a;
 	while (tmp->next)
 	{
 		if (ft_atoi(tmp->content) > ft_atoi(tmp->next->content))
+			return (0);
+		tmp = tmp->next;
+	}
+	return (1);
+}
+
+int	ft_stack_b_sorted(t_stack *stack)
+{
+	t_list	*tmp;
+
+	if ((stack->b == NULL) || (stack->len_b == 0))
+		return (1);
+	tmp = stack->b;
+	while (tmp->next)
+	{
+		if (ft_atoi(tmp->content) < ft_atoi(tmp->next->content))
 			return (0);
 		tmp = tmp->next;
 	}

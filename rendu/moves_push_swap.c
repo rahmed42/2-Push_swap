@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 20:00:34 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 20:01:13 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/27 17:22:58 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ void	ft_swap_sa(t_stack *stack)
 		stack->tmp->next = stack->a->next;
 		stack->a->next = stack->tmp;
 	}
+	write(1, "sa\n", 3);
 }
 
 void	ft_swap_sb(t_stack *stack)
@@ -32,12 +33,14 @@ void	ft_swap_sb(t_stack *stack)
 		stack->tmp->next = stack->b->next;
 		stack->b->next = stack->tmp;
 	}
+	write(1, "sb\n", 3);
 }
 
 void	ft_swap_ss(t_stack *stack)
 {
 	ft_swap_sa(stack);
 	ft_swap_sb(stack);
+	write(1, "ss\n", 3);
 }
 
 void	ft_push_pa(t_stack *stack)
@@ -51,6 +54,7 @@ void	ft_push_pa(t_stack *stack)
 		stack->len_a++;
 		stack->len_b--;
 	}
+	write(1, "pa\n", 3);
 }
 
 void	ft_push_pb(t_stack *stack)
@@ -64,4 +68,5 @@ void	ft_push_pb(t_stack *stack)
 		stack->len_b++;
 		stack->len_a--;
 	}
+	write(1, "pb\n", 3);
 }

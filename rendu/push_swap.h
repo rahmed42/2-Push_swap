@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/26 20:06:18 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/27 12:47:23 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@ typedef struct s_stack
 {
 	int				len_a;
 	int				len_b;
+	int				max_a;
+	int				min_a;
+	int				max_b;
+	int				min_b;
 	t_list			*a;
 	t_list			*b;
 	t_list			*tmp;
@@ -26,6 +30,8 @@ typedef struct s_stack
 
 void	ft_get_stack_a(char **argv, t_stack *stack);
 void	ft_sort_stack(t_stack *stack);
+void	ft_get_bounded_values(t_stack *stack);
+
 int		ft_stack_a_sorted(t_stack *stack);
 int		ft_check_numb(char **argv, t_stack *stack);
 int		ft_check_duplicate(char **argv, t_stack *stack);

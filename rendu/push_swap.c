@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/28 20:00:58 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/29 15:39:57 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 void	list_values(t_stack *stack) // !TEST
 {
+	ft_printf("----------------------------\n");
 	ft_printf("Stack A : (max %d / min %d)\n", stack->max_a, stack->min_a); // !TEST
 	ft_lstprint(stack->a); //TODO : print event stack OK
 	ft_putstr_fd("~~~\n", 1); //!test
 	ft_printf("Stack B : (max %d / min %d)\n", stack->max_b, stack->min_b); // !TEST
 	ft_lstprint(stack->b); //TODO : print event stack OK
-	//exit(0);
+	ft_printf("----------------------------\n");
+	exit(0);
 }
 
 int	main(int argc, char **argv)
@@ -36,36 +38,102 @@ int	main(int argc, char **argv)
 		if (ft_check_numb(argv, stack) && ft_check_duplicate(argv, stack))
 		{
 			ft_make_stack_a(argv, stack);
-			ft_get_mid_stack(stack);
-			while ((stack->len_a > (stack->stack_len / 2)) && (stack->len_a > 3))
-				ft_sort_push_b(stack, 1);
-			while (stack->len_a > 3)
-				ft_push_pb(stack);
-			if (stack->len_a == 3)
-				ft_sort_3_a_stack(stack);
-			if ((stack->len_a == 2) && (ft_stack_a_sorted(stack) == 0))
-				ft_swap_sa(stack, SA);
-			while ((ft_stack_a_sorted(stack) == 0) || stack->len_b > 0)
-			{
-				ft_sort_a(stack);
-				//ft_putstr_fd("---------\n", 1); //!test
-				//ft_putstr_fd("NOT SORTED\n", 1); //!test
-				//list_values(stack); //!test
-			}
-			//ft_putstr_fd("---------\n", 1); //!test
-			//ft_putstr_fd("SORTED\n", 1); //!test
-			//list_values(stack); //!test
+			ft_get_ordered_stack(stack);
+			ft_write_order_stack(stack);
+			ft_case_sort(stack);
 		}
 		else
-			ft_putstr_fd("Error\n", 1);
+			write(2, "Error\n", 6);
+		free(stack->sorted);
+		ft_lstclear(&stack->a, NULL);
+		ft_lstclear(&stack->b, NULL);
 	}
-	free(stack->sorted);
-	ft_lstclear(&stack->a, NULL);
-	ft_lstclear(&stack->b, NULL);
 	free(stack);
+	//while (1); //LEAKS
 	return (0);
 }
 
+void	ft_write_order_stack(t_stack *stack)
+{
+	int	i;
+
+	stack->tmp = stack->a;
+	while (stack->tmp != NULL)
+	{
+		i = 0;
+		while (i < stack->stack_len)
+		{
+			if (ft_atoi(stack->tmp->content) == stack->sorted[i])
+			{
+				stack->tmp->content = ft_itoa(i);
+				break ;
+			}
+			i++;
+		}
+		stack->tmp = stack->tmp->next;
+	}
+}
+
+void	ft_case_sort(t_stack *stack)
+{
+	if (stack->len_a <= 3)
+		ft_case_sort_3(stack);
+	else if (stack->len_a <= 5)
+		ft_case_sort_5(stack);
+	else
+		ft_case_sort_radix(stack);
+	//ft_putstr_fd("---------\n", 1); //!test
+	//ft_putstr_fd("SORTED\n", 1); //!test
+	//list_values(stack); //!test
+}
+
+void	ft_case_sort_3(t_stack *stack)
+{
+	if (stack->len_a == 3)
+		ft_sort_3_a_stack(stack);
+	if ((stack->len_a == 2) && (ft_stack_a_sorted(stack) == 0))
+		ft_swap_sa(stack, SA);
+}
+
+void	ft_case_sort_5(t_stack *stack)
+{
+	while (stack->len_a > 3)
+		ft_sort_push_b(stack, 1);
+	ft_sort_3_a_stack(stack);
+	if (ft_stack_b_sorted(stack) == 0)
+		ft_swap_sb(stack, SB);
+	while (stack->len_b > 0)
+		ft_sort_push_a(stack, 0);
+}
+
+void	ft_case_sort_radix(t_stack *stack)
+{
+	int	istack;
+	int	jstack;
+	int	max_bits;
+
+	istack = 0;
+	max_bits = 0;
+	while ((stack->max_a >> max_bits) != 0)
+		++max_bits;
+	while (istack < max_bits)
+	{
+		jstack = 0;
+		while (jstack < stack->stack_len)
+		{
+			if (((ft_atoi(stack->a->content) >> istack) & 1) == 1)
+				ft_rotate_ra(stack, RA);
+			else
+				ft_sort_push_b(stack, 0);
+			++jstack;
+		}
+		while (stack->len_b > 0)
+			ft_sort_push_a(stack, 0);
+		++istack;
+	}
+}
+
+/*
 void	ft_sort_a(t_stack *stack)
 {
 	//ft_putstr_fd("-----------SORT A ----------\n", 1); //!test
@@ -78,10 +146,10 @@ void	ft_sort_a(t_stack *stack)
 		ft_sort_push_b(stack, 0);
 	else
 		ft_sort_a(stack);
-	if (stack->len_b < stack->len_a)
-		ft_sort_b(stack);
-	else
-		ft_sort_a(stack);
+	//if (stack->len_b < stack->len_a)
+	//	ft_sort_b(stack);
+	//else
+	//	ft_sort_a(stack);
 }
 
 void	ft_sort_b(t_stack *stack)
@@ -96,6 +164,7 @@ void	ft_sort_b(t_stack *stack)
 	else
 		ft_sort_a(stack);
 }
+*/
 
 void	ft_sort_push_a(t_stack *stack, int sort)
 {
@@ -103,9 +172,9 @@ void	ft_sort_push_a(t_stack *stack, int sort)
 	int	val_b;
 
 	val_b = ft_atoi(stack->b->content);
-	if ((val_b > stack->mid_stack_val) || sort == 0)
+	if ((val_b > stack->stack_val_mid) || sort == 0)
 	{
-//		ft_printf("val_b = %d <= stack->mid_stack_val : %d\n", val_b, stack->mid_stack_val ); //!test
+//		ft_printf("val_b = %d <= stack->stack_val_mid : %d\n", val_b, stack->stack_val_mid ); //!test
 		if ((val_b > stack->max_a) && stack->len_a > 0)
 		{
 			ft_push_pa(stack);
@@ -116,7 +185,7 @@ void	ft_sort_push_a(t_stack *stack, int sort)
 	}
 	else
 	{
-//		ft_printf("NOT !! val_b = %d <= stack->mid_stack_val : %d\n", val_b, stack->mid_stack_val ); //!test
+//		ft_printf("NOT !! val_b = %d <= stack->stack_val_mid : %d\n", val_b, stack->stack_val_mid ); //!test
 		ft_rotate_rb(stack, RB);
 	}
 }
@@ -128,9 +197,9 @@ void	ft_sort_push_b(t_stack *stack, int sort)
 	int	val_a;
 
 	val_a = ft_atoi(stack->a->content);
-	if ((val_a <= stack->mid_stack_val) || sort == 0)
+	if ((val_a < stack->stack_val_mid) || sort == 0)
 	{
-//		ft_printf("val_a = %d <= stack->mid_stack_val : %d\n", val_a, stack->mid_stack_val ); //!test
+//		ft_printf("val_a = %d <= stack->stack_val_mid : %d\n", val_a, stack->stack_val_mid ); //!test
 		if ((val_a < stack->min_b) && stack->len_b > 0)
 		{
 			ft_push_pb(stack);
@@ -141,7 +210,7 @@ void	ft_sort_push_b(t_stack *stack, int sort)
 	}
 	else
 	{
-//		ft_printf("NOT !! val_a = %d <= stack->mid_stack_val : %d\n", val_a, stack->mid_stack_val ); //!test
+//		ft_printf("NOT !! val_a = %d <= stack->stack_val_mid : %d\n", val_a, stack->stack_val_mid ); //!test
 		ft_rotate_ra(stack, RA);
 	}
 }

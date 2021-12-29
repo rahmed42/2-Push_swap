@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/28 19:20:00 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/29 13:45:16 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,15 @@ typedef struct s_stack
 	int				len_a;
 	int				len_b;
 	int				stack_len;
-	int				mid_stack_val;
+//	int				stack_val_1_4;
+//	int				stack_val_1_2;
+//	int				stack_val_3_4;
+	int				stack_val_mid;
 	int				*sorted;
 	int				max_a;
 	int				min_a;
-//	int				mid_a;
 	int				max_b;
 	int				min_b;
-//	int				mid_b;
 	t_list			*a;
 	t_list			*b;
 	t_list			*tmp;
@@ -51,17 +52,25 @@ enum	e_order
 	RRR
 };
 
-void	ft_push_swap(t_stack *stack);
+void	ft_write_order_stack(t_stack *stack);
+void	ft_case_sort(t_stack *stack);
+void	ft_case_sort_3(t_stack *stack);
+void	ft_case_sort_5(t_stack *stack);
+void	ft_case_sort_radix(t_stack *stack);
+//void	ft_push_swap(t_stack *stack);
+
 void	ft_sort_3_a_stack(t_stack *stack);
 void	ft_sort_push_a(t_stack *stack, int sort);
 void	ft_sort_push_b(t_stack *stack, int sort);
 
+/*
 void	ft_sort_a(t_stack *stack);
 void	ft_sort_b(t_stack *stack);
+*/
 
 /* get val*/
 void	sort_tab(t_stack *stack);
-void	ft_get_mid_stack(t_stack *stack);
+void	ft_get_ordered_stack(t_stack *stack);
 void	ft_get_values(t_stack *stack);
 void	ft_get_a_values(t_stack *stack);
 void	ft_get_b_values(t_stack *stack);

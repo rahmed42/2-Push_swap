@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/28 20:11:49 by rahmed           ###   ########.fr        #
+#    Updated: 2021/12/29 15:05:23 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,10 +27,15 @@ MSRC		= 	push_swap.c
 
 CHECKER 	=	../test/checker_Mac
 #ARG			=	12 1 -78   3 6 5 -2147483648 2147483647 0 10000 1000 92
-ARG			=	-10 0 1 2 3 4 5 6 7 8 9 10 11 12 100
+#ARG			=	`ruby -e "puts (1..3).to_a.shuffle.join(' ')"`
+#ARG			=	`ruby -e "puts (1..5).to_a.shuffle.join(' ')"`
+#ARG			=	`ruby -e "puts (1..10).to_a.shuffle.join(' ')"`
+#ARG			=	`ruby -e "puts (1..100).to_a.shuffle.join(' ')"`
+#ARG			=	`ruby -e "puts (1..200).to_a.shuffle.join(' ')"`
+ARG			=	`ruby -e "puts (1..500).to_a.shuffle.join(' ')"`
 #ARG			=	2 1 3 6 5 8
-#ARG			=	7 6 5 3 0 2 1 4 12
-#ARG 			= 41 100 23 0 87 64
+#ARG			=	88518112 1465553076 568659036 -1665214183 -152644316 8 465 8564 1
+#ARG 			= 1 5 2 4 3
 
 OBJS		=	${SRCS:.c=.o}
 #OBJSB		=	${SRCSB:.c=.o}
@@ -107,12 +112,12 @@ test		:
 				@echo "${TXT_RED}"
 #				./${TARGET_SRV}
 				@echo "${TXT_BLUE}"
+#				./${TARGET_SRV} ${ARG}
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
+				./${TARGET_SRV} ${ARG} | wc -l
 #				./${TARGET_SRV} ${ARG} | cat -e
 #				${MACOS12} ./${TARGET_SRV} ${ARG} | cat -e
-#				./${TARGET_SRV} ${ARG} | wc -l
-#				./${TARGET_SRV} ${ARG} | ../test/checker_Mac ${ARG}
-				../test/python3 pyviz.py `ruby -e "puts (-200..200).to_a.shuffle.join(' ')"`
+#				./pyviz.py `ruby -e "puts (-4..-1).to_a.shuffle.join(' ')"`
 				@echo "${FANCY_RESET}"
 
 macos12		: ${MACOS12}
@@ -146,6 +151,7 @@ flush		:	fclean
 				${RM} *.out
 				${RM} *.a
 				${RM} *.dylib
+				${RM} pyviz.py
 				${RM} -R *.dSYM
 				@echo "${FANCY_RESET}"
 ###########################################

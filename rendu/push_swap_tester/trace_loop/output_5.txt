@@ -1,4 +1,2 @@
-pb
-pb
-pa
-pa
+sa
+ra

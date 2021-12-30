@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 11:36:36 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/28 13:43:22 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 00:57:29 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,32 +24,32 @@ void	ft_make_stack_a(char **argv, t_stack *stack)
 
 int	ft_stack_a_sorted(t_stack *stack)
 {
-	t_list	*tmp;
+	t_list	*tmpa;
 
 	if ((stack->a == NULL) || (stack->len_a == 0))
 		return (1);
-	tmp = stack->a;
-	while (tmp->next)
+	tmpa = stack->a;
+	while (tmpa != NULL)
 	{
-		if (ft_atoi(tmp->content) > ft_atoi(tmp->next->content))
+		if (ft_atoi(tmpa->content) > ft_atoi(tmpa->next->content))
 			return (0);
-		tmp = tmp->next;
+		tmpa = tmpa->next;
 	}
 	return (1);
 }
 
 int	ft_stack_b_sorted(t_stack *stack)
 {
-	t_list	*tmp;
+	t_list	*tmpb;
 
 	if ((stack->b == NULL) || (stack->len_b == 0))
 		return (1);
-	tmp = stack->b;
-	while (tmp->next)
+	tmpb = stack->b;
+	while (tmpb->next)
 	{
-		if (ft_atoi(tmp->content) < ft_atoi(tmp->next->content))
+		if (ft_atoi(tmpb->content) < ft_atoi(tmpb->next->content))
 			return (0);
-		tmp = tmp->next;
+		tmpb = tmpb->next;
 	}
 	return (1);
 }

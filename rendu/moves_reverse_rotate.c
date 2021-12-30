@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 20:03:26 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/28 17:56:54 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/29 23:42:01 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	ft_reverse_rotate_rra(t_stack *stack, size_t order)
 		ft_lstadd_front(&stack->a, stack->tmp->next);
 		stack->tmp->next = NULL;
 		if (order == RRA)
-			write(1, "rra\n", 4);
+			ft_putstr_fd("rra\n", 1);
 	}
 }
 
@@ -36,14 +36,14 @@ void	ft_reverse_rotate_rrb(t_stack *stack, size_t order)
 		ft_lstadd_front(&stack->b, stack->tmp->next);
 		stack->tmp->next = NULL;
 		if (order == RRB)
-			write(1, "rrb\n", 4);
+			ft_putstr_fd("rrb\n", 1);
 	}
 }
 
 void	ft_reverse_rotate_rrr(t_stack *stack, size_t order)
 {
 	if ((stack->len_a > 1) && (stack->len_b > 1))
-		write(1, "rrr\n", 4);
+		ft_putstr_fd("rrr\n", 1);
 	else if ((stack->len_a == 0) && (stack->len_b > 1))
 		order = RRB;
 	else if ((stack->len_a > 1) && (stack->len_b == 0))

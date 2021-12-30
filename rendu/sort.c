@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/29 22:59:01 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/29 23:01:01 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 20:40:11 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,7 @@ void	sort_tab(t_stack *stack)
 		}
 		i++;
 	}
-	stack->stack_val_1_4 = (i - 1) / 4;
 	stack->stack_val_mid = (i - 1) / 2;
-	stack->stack_val_3_4 = ((i - 1) * 3) / 4;
 }
 
 void	ft_sort_push_a(t_stack *stack, int sort)

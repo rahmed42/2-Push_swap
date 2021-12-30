@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/29 22:47:37 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 16:58:37 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 20:39:28 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ void	ft_case_sort_radix(t_stack *stack)
 	max_bits = 0;
 	while ((stack->stack_len >> max_bits) != 0)
 		++max_bits;
-	//ft_printf("stack->max_a %d / max_bits = %d\n", stack->stack_len, max_bits); //!test
 	while (nbit < max_bits)
 	{
 		istack = 0;

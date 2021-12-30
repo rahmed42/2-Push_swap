@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 00:38:29 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 20:41:54 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,21 @@
 
 typedef struct s_stack
 {
-	int				len_a;
-	int				len_b;
-	int				stack_len;
-	int				stack_val_1_4;
-	int				stack_val_mid;
-	int				stack_val_3_4;
-	int				*sorted;
-	int				max_a;
-	int				min_a;
-	int				max_b;
-	int				min_b;
-	t_list			*a;
-	t_list			*b;
-	t_list			*tmp;
-	int				val1;
-	int				val2;
-	int				val3;
+	int		len_a;
+	int		len_b;
+	int		stack_len;
+	int		stack_val_mid;
+	int		*sorted;
+	int		max_a;
+	int		min_a;
+	int		max_b;
+	int		min_b;
+	t_list	*a;
+	t_list	*b;
+	t_list	*tmp;
+	int		val1;
+	int		val2;
+	int		val3;
 }	t_stack;
 
 enum	e_order
@@ -50,7 +48,6 @@ enum	e_order
 };
 
 void	ft_case_sort(t_stack *stack);
-void	list_values(t_stack *stack);
 void	ft_write_order_stack(t_stack *stack);
 void	sort_tab(t_stack *stack);
 void	ft_sort_push_a(t_stack *stack, int sort);

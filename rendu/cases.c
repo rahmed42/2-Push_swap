@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/29 22:47:37 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 01:17:58 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 13:10:11 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_case_sort_3(t_stack *stack)
 	if (stack->len_a == 3)
 		ft_sort_3_a_stack(stack);
 	if ((stack->len_a == 2) && (ft_stack_a_sorted(stack) == 0))
-		ft_swap_sa(stack, SA);
+		ft_swap_sa(stack, SA); //TODO SEGFAULT when 2 number sorted
 }
 
 void	ft_case_sort_5(t_stack *stack)
@@ -62,28 +62,28 @@ void	ft_case_sort_5(t_stack *stack)
 
 void	ft_case_sort_radix(t_stack *stack)
 {
+	int	nbit;
 	int	istack;
-	int	jstack;
 	int	max_bits;
 
-	istack = 0;
+	nbit = 0;
 	max_bits = 0;
 	while ((stack->stack_len >> max_bits) != 0)
 		++max_bits;
 	//ft_printf("stack->max_a %d / max_bits = %d\n", stack->stack_len, max_bits); //!test
-	while (istack < max_bits)
+	while (nbit < max_bits)
 	{
-		jstack = 0;
-		while (jstack < stack->stack_len)
+		istack = 0;
+		while (istack < stack->stack_len)
 		{
-			if (((ft_atoi(stack->a->content) >> istack) & 1) == 1)
+			if (((ft_atoi(stack->a->content) >> nbit) & 1) == 1)
 				ft_rotate_ra(stack, RA);
 			else
 				ft_push_pb(stack);
-			++jstack;
+			++istack;
 		}
 		while (stack->len_b > 0)
 			ft_push_pa(stack);
-		++istack;
+		++nbit;
 	}
 }

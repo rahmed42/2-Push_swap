@@ -6,7 +6,7 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/12/24 13:51:13 by rahmed            #+#    #+#              #
-#    Updated: 2021/12/30 01:20:37 by rahmed           ###   ########.fr        #
+#    Updated: 2021/12/30 13:06:07 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,7 +36,7 @@ CHECKER 	=	../test/checker_Mac
 #ARG			=	`ruby -e "puts (1..100).to_a.shuffle.join(' ')"`
 #ARG			=	`ruby -e "puts (1..200).to_a.shuffle.join(' ')"`
 #ARG			=	`ruby -e "puts (1..500).to_a.shuffle.join(' ')"`
-ARG			= 5 4 3 1 0 -1 -2 -3 -4 -5
+ARG			=   2 3
 #ARG			=	88518112 1465553076 568659036 -1665214183 -152644316 8 465 8564 1
 #ARG 			= -2147483648 -2147483647 0 9487 2147483647
 
@@ -115,12 +115,12 @@ test		:
 				@echo "${TXT_RED}"
 #				./${TARGET_SRV}
 				@echo "${TXT_BLUE}"
-#				./${TARGET_SRV} ${ARG}
+				./${TARGET_SRV} ${ARG}
 #				./${TARGET_SRV} ${ARG} | ${CHECKER} ${ARG}
 #				./${TARGET_SRV} ${ARG} | wc -l
 #				./${TARGET_SRV} ${ARG} | cat -e
 #				${MACOS12} ./${TARGET_SRV} ${ARG} | cat -e
-				./pyviz.py `ruby -e "puts (-250..250).to_a.shuffle.join(' ')"`
+#				./pyviz.py `ruby -e "puts (-250..250).to_a.shuffle.join(' ')"`
 				@echo "${FANCY_RESET}"
 
 macos12		: ${MACOS12}
@@ -129,8 +129,8 @@ exec		:	${NAME}
 				@echo "${TXT_YELLOW}"
 				@echo "\n~~~~~~~~~~ COMPILATION ~~~~~~~~~~"
 				@echo "${TXT_GREEN}"
-#				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
-				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+				${CC} ${CFLAGS} ${LDFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
+#				${CC} ${CFLAGS} ${LDFLAGS} ${FSFLAGS} ${NAME} ${MSRC} -o ${TARGET_SRV}
 				@echo "${FANCY_RESET}"
 
 norm		:

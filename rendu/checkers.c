@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 11:36:36 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 00:57:29 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 16:52:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	ft_stack_a_sorted(t_stack *stack)
 	if ((stack->a == NULL) || (stack->len_a == 0))
 		return (1);
 	tmpa = stack->a;
-	while (tmpa != NULL)
+	while (tmpa->next)
 	{
 		if (ft_atoi(tmpa->content) > ft_atoi(tmpa->next->content))
 			return (0);
@@ -66,7 +66,8 @@ int	ft_check_numb(char **argv, t_stack *stack)
 		j = 0;
 		while (argv[i][j])
 		{
-			if (ft_isdigit(argv[i][j]) || (argv[i][j] == '-' && j == 0))
+			if ((j == 0 && argv[i][j] == '-' && argv[i][j + 1]) \
+			|| ft_isdigit(argv[i][j]))
 				j++;
 			else
 				return (0);

@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 01:01:17 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 17:11:53 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,10 @@ int	main(int argc, char **argv)
 			//list_values(stack); //!test
 			ft_write_order_stack(stack);
 			//list_values(stack); //!test
-			ft_case_sort(stack);
+			if (ft_stack_a_sorted(stack) == 0)
+			{
+				ft_case_sort(stack);
+			}
 			ft_lstclear(&stack->a, NULL);
 			if (stack->b != NULL)
 				ft_lstclear(&stack->b, NULL);

@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/29 22:47:37 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 13:10:11 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 16:58:37 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ void	ft_case_sort_3(t_stack *stack)
 {
 	if (stack->len_a == 3)
 		ft_sort_3_a_stack(stack);
-	if ((stack->len_a == 2) && (ft_stack_a_sorted(stack) == 0))
-		ft_swap_sa(stack, SA); //TODO SEGFAULT when 2 number sorted
+	else if (stack->len_a == 2)
+		ft_swap_sa(stack, SA);
 }
 
 void	ft_case_sort_5(t_stack *stack)

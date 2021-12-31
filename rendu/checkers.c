@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/26 11:36:36 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 16:52:53 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/30 23:15:33 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_make_stack_a(char **argv, t_stack *stack)
 {
 	int	i;
 
-	i = 1;
+	i = 0;
 	while (argv[i])
 		ft_lstadd_back(&stack->a, ft_lstnew(argv[i++]));
 	ft_get_values(stack);
@@ -54,14 +54,14 @@ int	ft_stack_b_sorted(t_stack *stack)
 	return (1);
 }
 
-int	ft_check_numb(char **argv, t_stack *stack)
+int	ft_check_numb(char **argv)
 {
 	int			i;
 	int			j;
 	long long	num;
 
-	i = 1;
-	while (i <= stack->len_a)
+	i = 0;
+	while (argv[i])
 	{
 		j = 0;
 		while (argv[i][j])
@@ -80,16 +80,16 @@ int	ft_check_numb(char **argv, t_stack *stack)
 	return (1);
 }
 
-int	ft_check_duplicate(char **argv, t_stack *stack)
+int	ft_check_duplicate(char **argv)
 {
 	int	i;
 	int	j;
 
-	i = 1;
-	while (i <= stack->len_a)
+	i = 0;
+	while (argv[i])
 	{
 		j = i + 1;
-		while (j <= stack->len_a)
+		while (argv[j])
 		{
 			if (ft_atoi(argv[i]) == ft_atoi(argv[j]))
 				return (0);

@@ -1,4 +1,4 @@
-ROOT=..
+ROOT=../../rendu/.
 TIME_LIMIT=1
 
 
@@ -18,7 +18,7 @@ confirm() {
     # call with a prompt string or use a default
     read -r -p "${1:-Continue? [y/N]} " response
     case "$response" in
-        [yY][eE][sS]|[yY]) 
+        [yY][eE][sS]|[yY])
             clear
             ;;
         *)

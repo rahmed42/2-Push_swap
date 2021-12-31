@@ -1,4 +1,4 @@
-ROOT=..
+ROOT=../../rendu/.
 TIME_LIMIT=2.0
 
 

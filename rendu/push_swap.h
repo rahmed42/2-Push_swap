@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:10 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 20:41:54 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/31 01:00:49 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ enum	e_order
 	RRR
 };
 
+void	ft_push_swap(char **argv, t_stack *stack);
 void	ft_case_sort(t_stack *stack);
 void	ft_write_order_stack(t_stack *stack);
 void	sort_tab(t_stack *stack);
@@ -63,8 +64,8 @@ void	ft_get_b_values(t_stack *stack);
 void	ft_make_stack_a(char **argv, t_stack *stack);
 int		ft_stack_a_sorted(t_stack *stack);
 int		ft_stack_b_sorted(t_stack *stack);
-int		ft_check_numb(char **argv, t_stack *stack);
-int		ft_check_duplicate(char **argv, t_stack *stack);
+int		ft_check_numb(char **argv);
+int		ft_check_duplicate(char **argv);
 void	ft_swap_sa(t_stack *stack, size_t order);
 void	ft_swap_sb(t_stack *stack, size_t order);
 void	ft_swap_ss(t_stack *stack, size_t order);

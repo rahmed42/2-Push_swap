@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/30 20:41:45 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/31 01:00:57 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,30 +15,41 @@
 int	main(int argc, char **argv)
 {
 	t_stack	*stack;
+	char	**my_arg;
 
-	stack = (t_stack *)ft_calloc(1, sizeof(t_stack));
-	if (stack == NULL)
-		return (0);
-	stack->len_a = argc - 1;
-	stack->stack_len = stack->len_a;
 	if (argc > 1)
 	{
-		if (ft_check_numb(argv, stack) && ft_check_duplicate(argv, stack))
-		{
-			ft_make_stack_a(argv, stack);
-			ft_get_ordered_stack(stack);
-			ft_write_order_stack(stack);
-			if (ft_stack_a_sorted(stack) == 0)
-				ft_case_sort(stack);
-			ft_lstclear(&stack->a, free);
-			if (stack->b != NULL)
-				ft_lstclear(&stack->b, free);
-		}
-		else
-			ft_putstr_fd("Error\n", 2);
+		stack = (t_stack *)ft_calloc(1, sizeof(t_stack));
+		if (stack == NULL)
+			return (0);
+		my_arg = &argv[1];
+		if (argc == 2)
+			my_arg = ft_split(argv[1], ' ');
+		ft_push_swap(my_arg, stack);
+		if (argc == 2)
+			ft_free_tab(my_arg);
+		free(stack);
 	}
-	free(stack);
 	return (0);
+}
+
+void	ft_push_swap(char **argv, t_stack *stack)
+{
+	if (ft_check_numb(my_arg) && ft_check_duplicate(my_arg))
+	{
+		ft_make_stack_a(my_arg, stack);
+		stack->len_a = ft_lstsize(stack->a);
+		stack->stack_len = stack->len_a;
+		ft_get_ordered_stack(stack);
+		ft_write_order_stack(stack);
+		if (ft_stack_a_sorted(stack) == 0)
+			ft_case_sort(stack);
+		ft_lstclear(&stack->a, free);
+		if (stack->b != NULL)
+			ft_lstclear(&stack->b, free);
+	}
+	else
+		ft_putstr_fd("Error\n", 2);
 }
 
 void	ft_case_sort(t_stack *stack)

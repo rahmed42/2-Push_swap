@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/08/29 14:51:18 by rahmed            #+#    #+#             */
-/*   Updated: 2021/11/18 16:47:56 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/31 01:01:46 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,10 @@ static int	ft_strcount(char const *s, char sep)
 	while (s[i])
 	{
 		check++;
-		if ((s[i] == sep) || (s[i + 1] == '\0'))
-			if (s[i - 1] != sep)
-				nbstr++;
+		if ((s[i] == sep) && (s[i - 1] != sep))
+			++nbstr;
+		else if ((s[i] != sep) && (s[i + 1] == '\0'))
+			++nbstr;
 		i++;
 	}
 	if (!nbstr && check)

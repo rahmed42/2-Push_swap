@@ -6,7 +6,7 @@
 /*   By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/24 14:08:28 by rahmed            #+#    #+#             */
-/*   Updated: 2021/12/31 01:00:57 by rahmed           ###   ########.fr       */
+/*   Updated: 2021/12/31 01:39:34 by rahmed           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ int	main(int argc, char **argv)
 
 void	ft_push_swap(char **argv, t_stack *stack)
 {
-	if (ft_check_numb(my_arg) && ft_check_duplicate(my_arg))
+	if (ft_check_numb(argv) && ft_check_duplicate(argv))
 	{
-		ft_make_stack_a(my_arg, stack);
+		ft_make_stack_a(argv, stack);
 		stack->len_a = ft_lstsize(stack->a);
 		stack->stack_len = stack->len_a;
 		ft_get_ordered_stack(stack);

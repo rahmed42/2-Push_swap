@@ -6,14 +6,14 @@
 #    By: rahmed <rahmed@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/06/04 16:53:09 by lfrasson          #+#    #+#              #
-#    Updated: 2021/12/31 01:30:16 by rahmed           ###   ########.fr        #
+#    Updated: 2022/07/12 16:16:07 by rahmed           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 #!/bin/bash
 
 NUM_TESTS=100
-PUSH_SWAP=../push_swap
+PUSH_SWAP=../rendu/push_swap
 CKER=1
 RET_CKER="is not working"
 
